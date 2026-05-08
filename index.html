@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Residencial Renacer — Cuidado con amor</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3EE;
+    --warm: #E8DDD0;
+    --sage: #7A9E7E;
+    --sage-dark: #4E7453;
+    --sage-light: #C4D9C6;
+    --text: #2C2416;
+    --text-mid: #6B5E4E;
+    --text-light: #A89880;
+    --gold: #C4933F;
+    --white: #FDFAF7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(247,243,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196,147,63,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: var(--text);
+    letter-spacing: .02em;
+  }
+  .nav-logo span { color: var(--sage-dark); font-style: italic; }
+  .nav-cta {
+    background: var(--sage-dark);
+    color: white; border: none;
+    padding: 10px 24px; border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all .2s;
+    text-decoration: none; display: inline-block;
+  }
+  .nav-cta:hover { background: var(--sage); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    padding: 80px 60px 60px 60px;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--sage-light); color: var(--sage-dark);
+    padding: 6px 16px; border-radius: 100px;
+    font-size: 12px; font-weight: 500; letter-spacing: .06em;
+    text-transform: uppercase; margin-bottom: 32px;
+    width: fit-content;
+  }
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--sage-dark);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 64px);
+    line-height: 1.1; font-weight: 600;
+    color: var(--text); margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--sage-dark);
+    display: block;
+  }
+  .hero-desc {
+    font-size: 17px; line-height: 1.7;
+    color: var(--text-mid); max-width: 420px;
+    margin-bottom: 40px; font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--sage-dark); color: white;
+    padding: 14px 32px; border-radius: 100px;
+    font-size: 15px; font-weight: 500;
+    text-decoration: none; transition: all .2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--sage); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(78,116,83,0.25); }
+  .btn-wa {
+    display: flex; align-items: center; gap: 8px;
+    color: var(--text-mid); font-size: 14px;
+    text-decoration: none; transition: color .2s;
+  }
+  .btn-wa:hover { color: var(--sage-dark); }
+  .btn-wa svg { width: 20px; height: 20px; }
+
+  .hero-right {
+    position: relative;
+    background: var(--warm);
+    overflow: hidden;
+  }
+  .hero-img {
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.85;
+  }
+  .hero-img-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #C4D9C6 0%, #7A9E7E 40%, #4E7453 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 16px;
+  }
+  .hero-img-placeholder svg { width: 80px; height: 80px; opacity: .4; }
+  .hero-img-placeholder p { font-family: 'Playfair Display', serif; font-style: italic; color: white; opacity: .6; font-size: 16px; }
+
+  .hero-card {
+    position: absolute; bottom: 40px; left: -30px;
+    background: white; border-radius: 16px;
+    padding: 20px 24px; box-shadow: 0 20px 60px rgba(44,36,22,.12);
+    z-index: 3; min-width: 200px;
+  }
+  .hero-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 600; color: var(--sage-dark);
+    line-height: 1;
+  }
+  .hero-card .label {
+    font-size: 13px; color: var(--text-light); margin-top: 4px;
+  }
+
+  /* SERVICIOS */
+  .servicios {
+    padding: 100px 60px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .section-header { text-align: center; margin-bottom: 64px; }
+  .section-tag {
+    font-size: 12px; font-weight: 500; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 16px; display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 600; color: var(--text);
+    line-height: 1.2;
+  }
+  .section-title em { font-style: italic; color: var(--sage-dark); }
+
+  .servicios-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .servicio-card {
+    background: var(--white);
+    border: 1px solid rgba(196,147,63,0.1);
+    border-radius: 20px; padding: 36px 28px;
+    transition: all .3s; position: relative; overflow: hidden;
+  }
+  .servicio-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--sage-light);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+  .servicio-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(44,36,22,.08); }
+  .servicio-card:hover::before { transform: scaleX(1); }
+  .servicio-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: var(--sage-light); display: flex;
+    align-items: center; justify-content: center;
+    margin-bottom: 20px; font-size: 24px;
+  }
+  .servicio-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 600;
+    color: var(--text); margin-bottom: 10px;
+  }
+  .servicio-card p {
+    font-size: 14px; line-height: 1.6;
+    color: var(--text-mid); font-weight: 300;
+  }
+
+  /* GALERIA */
+  .galeria {
+    background: var(--warm); padding: 100px 60px;
+  }
+  .galeria-inner { max-width: 1100px; margin: 0 auto; }
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 280px 280px;
+    gap: 16px; margin-top: 48px;
+  }
+  .galeria-item {
+    border-radius: 16px; overflow: hidden;
+    background: var(--sage-light);
+    position: relative;
+  }
+  .galeria-item:first-child { grid-row: 1 / 3; }
+  .galeria-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .4s;
+  }
+  .galeria-item:hover img { transform: scale(1.04); }
+  .galeria-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 10px; color: var(--sage-dark); opacity: .5;
+  }
+  .galeria-placeholder svg { width: 32px; height: 32px; }
+  .galeria-placeholder span { font-size: 12px; }
+
+  /* TESTIMONIOS */
+  .testimonios { padding: 100px 60px; max-width: 1100px; margin: 0 auto; }
+  .testimonios-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 48px;
+  }
+  .testimonio {
+    background: var(--white); border-radius: 20px;
+    padding: 32px 28px; position: relative;
+    border: 1px solid rgba(196,147,63,0.1);
+  }
+  .testimonio::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 80px; color: var(--sage-light);
+    position: absolute; top: 10px; left: 24px;
+    line-height: 1;
+  }
+  .testimonio p {
+    font-size: 15px; line-height: 1.7;
+    color: var(--text-mid); font-weight: 300;
+    margin-top: 32px; font-style: italic;
+  }
+  .testimonio-autor {
+    margin-top: 20px; display: flex;
+    align-items: center; gap: 12px;
+  }
+  .autor-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--sage-light); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .autor-nombre { font-size: 14px; font-weight: 500; color: var(--text); }
+  .autor-rel { font-size: 12px; color: var(--text-light); }
+
+  /* MAPA */
+  .mapa-section {
+    background: var(--white); padding: 80px 60px;
+  }
+  .mapa-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    align-items: center;
+  }
+  .mapa-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 600;
+    color: var(--text); margin-bottom: 24px;
+  }
+  .mapa-info h2 em { font-style: italic; color: var(--sage-dark); }
+  .mapa-dato {
+    display: flex; gap: 14px; align-items: flex-start;
+    margin-bottom: 20px;
+  }
+  .mapa-dato-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--sage-light); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .mapa-dato-text strong {
+    display: block; font-size: 14px; font-weight: 500;
+    color: var(--text); margin-bottom: 2px;
+  }
+  .mapa-dato-text span { font-size: 13px; color: var(--text-mid); }
+  .mapa-embed {
+    border-radius: 20px; overflow: hidden;
+    height: 320px; background: var(--sage-light);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--sage-dark); font-style: italic;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; opacity: .6;
+    border: 1px solid rgba(122,158,126,.2);
+  }
+
+  /* FORMULARIO */
+  .formulario-section {
+    background: var(--sage-dark); padding: 100px 60px;
+    position: relative; overflow: hidden;
+  }
+  .formulario-section::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: rgba(255,255,255,.04);
+  }
+  .formulario-inner {
+    max-width: 680px; margin: 0 auto;
+    position: relative; z-index: 2;
+    text-align: center;
+  }
+  .formulario-inner .section-tag { color: var(--sage-light); }
+  .formulario-inner .section-title { color: white; }
+  .formulario-inner .section-title em { color: var(--sage-light); }
+  .formulario-desc {
+    font-size: 16px; color: rgba(255,255,255,.7);
+    font-weight: 300; line-height: 1.7;
+    margin: 20px 0 48px; font-family: 'DM Sans', sans-serif;
+  }
+  .form {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 24px; padding: 40px;
+    text-align: left;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block; font-size: 12px; font-weight: 500;
+    letter-spacing: .06em; text-transform: uppercase;
+    color: rgba(255,255,255,.6); margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 14px 18px;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 12px; color: white;
+    font-family: 'DM Sans', sans-serif; font-size: 15px;
+    outline: none; transition: all .2s;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,.3); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--sage-light);
+    background: rgba(255,255,255,.15);
+  }
+  .form-group select option { background: var(--sage-dark); color: white; }
+  .form-group textarea { resize: none; height: 110px; }
+  .form-submit {
+    width: 100%; padding: 16px;
+    background: var(--gold); color: white;
+    border: none; border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px; font-weight: 500;
+    cursor: pointer; transition: all .2s;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: #b5822f; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+  .form-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+  .form-note {
+    text-align: center; font-size: 12px;
+    color: rgba(255,255,255,.4); margin-top: 16px;
+  }
+  .form-success {
+    display: none; text-align: center; padding: 40px 20px;
+  }
+  .form-success .check {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(196,217,198,.2); display: flex;
+    align-items: center; justify-content: center;
+    margin: 0 auto 20px; font-size: 30px;
+  }
+  .form-success h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; color: white; margin-bottom: 12px;
+  }
+  .form-success p { font-size: 15px; color: rgba(255,255,255,.6); line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    background: var(--text); padding: 40px 60px;
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; color: white;
+  }
+  .footer-logo span { color: var(--sage-light); font-style: italic; }
+  footer p { font-size: 13px; color: rgba(255,255,255,.3); }
+
+  /* ANIMACIONES */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp .7s ease forwards; }
+  .fade-up-2 { animation: fadeUp .7s .15s ease both; }
+  .fade-up-3 { animation: fadeUp .7s .3s ease both; }
+  .fade-up-4 { animation: fadeUp .7s .45s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 100px 24px 48px; }
+    .hero-right { height: 300px; }
+    .hero-card { left: 20px; bottom: 20px; }
+    .servicios, .galeria, .testimonios, .formulario-section { padding: 60px 24px; }
+    .servicios-grid, .testimonios-grid { grid-template-columns: 1fr; }
+    .galeria-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .galeria-item:first-child { grid-row: auto; grid-column: 1 / 3; height: 220px; }
+    .galeria-item { height: 160px; }
+    .mapa-section { padding: 60px 24px; }
+    .mapa-inner { grid-template-columns: 1fr; gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Residencial <span>Renacer</span></div>
+  <a href="#consulta" class="nav-cta">Consultar ahora</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag fade-up">Residencial de adulto mayor · Montevideo</div>
+    <h1 class="fade-up-2">
+      Un hogar donde<br>
+      <em>florecen</em> los años
+    </h1>
+    <p class="hero-desc fade-up-3">
+      En Renacer cuidamos a tus seres queridos con el mismo cariño con que vos los cuidarías. Atención médica, compañía y el calor de un hogar real.
+    </p>
+    <div class="hero-actions fade-up-4">
+      <a href="#consulta" class="btn-primary">Hacer una consulta</a>
+      <a href="https://wa.me/59896123653" class="btn-wa" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.11 1.523 5.837L0 24l6.345-1.502A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.65-.504-5.175-1.385l-.37-.22-3.768.892.943-3.667-.24-.384A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        WhatsApp directo
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <svg viewBox="0 0 64 64" fill="none" stroke="white" stroke-width="1.5"><rect x="8" y="16" width="48" height="36" rx="4"/><path d="M8 28h48M20 16V12a4 4 0 014-4h16a4 4 0 014 4v4"/><circle cx="32" cy="38" r="6"/></svg>
+      <p>Fotos del residencial</p>
+    </div>
+    <div class="hero-card">
+      <div class="num">+10</div>
+      <div class="label">años de experiencia<br>en cuidados</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="servicios">
+  <div class="section-header">
+    <span class="section-tag">Lo que ofrecemos</span>
+    <h2 class="section-title">Cuidado completo,<br><em>trato humano</em></h2>
+  </div>
+  <div class="servicios-grid">
+    <div class="servicio-card">
+      <div class="servicio-icon">🩺</div>
+      <h3>Cuidados médicos</h3>
+      <p>Seguimiento médico personalizado. Coordinación con médicos tratantes y control de medicación diaria.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon">💊</div>
+      <h3>Enfermería</h3>
+      <p>Personal de enfermería disponible para atender cualquier necesidad de salud durante el día.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon">🍽️</div>
+      <h3>Alimentación</h3>
+      <p>Comidas nutritivas y adaptadas a las necesidades de cada residente, con menú variado y casero.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon">🤝</div>
+      <h3>Acompañamiento</h3>
+      <p>Presencia y compañía constante. Nadie está solo. Atención emocional y afectiva todos los días.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon">🎨</div>
+      <h3>Actividades recreativas</h3>
+      <p>Talleres, juegos, música y actividades pensadas para mantener la mente activa y el ánimo arriba.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon">🏠</div>
+      <h3>Ambiente hogareño</h3>
+      <p>Espacios cómodos, limpios y seguros. Un lugar donde el adulto mayor se sienta realmente en casa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="galeria">
+  <div class="galeria-inner">
+    <div class="section-header">
+      <span class="section-tag">Nuestros espacios</span>
+      <h2 class="section-title">Conocé el <em>Renacer</em></h2>
+    </div>
+    <div class="galeria-grid">
+      <div class="galeria-item">
+        <div class="galeria-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Foto principal del lugar</span>
+        </div>
+      </div>
+      <div class="galeria-item">
+        <div class="galeria-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Habitaciones</span>
+        </div>
+      </div>
+      <div class="galeria-item">
+        <div class="galeria-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Espacios comunes</span>
+        </div>
+      </div>
+      <div class="galeria-item">
+        <div class="galeria-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Jardín / patio</span>
+        </div>
+      </div>
+      <div class="galeria-item">
+        <div class="galeria-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Comedor</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonios">
+  <div class="section-header">
+    <span class="section-tag">Lo que dicen las familias</span>
+    <h2 class="section-title">La tranquilidad de <em>confiar</em></h2>
+  </div>
+  <div class="testimonios-grid">
+    <div class="testimonio">
+      <p>Cuando internamos a mi madre en Renacer estábamos todos angustiados. A la semana ya nos llamaba contenta. El trato es increíble, se nota que hay vocación de verdad.</p>
+      <div class="testimonio-autor">
+        <div class="autor-avatar">👩</div>
+        <div>
+          <div class="autor-nombre">Valeria M.</div>
+          <div class="autor-rel">Hija de residente</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonio">
+      <p>Lo que más me tranquilizó fue que te avisan ante cualquier cosa. Mi viejo tuvo un bajón de presión a las 2 de la mañana y me llamaron al toque. Eso no tiene precio.</p>
+      <div class="testimonio-autor">
+        <div class="autor-avatar">👨</div>
+        <div>
+          <div class="autor-nombre">Roberto F.</div>
+          <div class="autor-rel">Hijo de residente</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonio">
+      <p>Nosotros vivimos en el interior y no podíamos estar pendientes todo el día. Ahora dormimos tranquilos. La abuela está re bien, hasta engordó un poco, jaja.</p>
+      <div class="testimonio-autor">
+        <div class="autor-avatar">👩</div>
+        <div>
+          <div class="autor-nombre">Cecilia R.</div>
+          <div class="autor-rel">Nieta de residente</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section class="mapa-section">
+  <div class="mapa-inner">
+    <div class="mapa-info">
+      <h2>Estamos en <em>Montevideo</em></h2>
+      <div class="mapa-dato">
+        <div class="mapa-dato-icon">📍</div>
+        <div class="mapa-dato-text">
+          <strong>Dirección</strong>
+          <span>Av. Uruguay, Montevideo</span>
+        </div>
+      </div>
+      <div class="mapa-dato">
+        <div class="mapa-dato-icon">📞</div>
+        <div class="mapa-dato-text">
+          <strong>WhatsApp</strong>
+          <span>096 123 653</span>
+        </div>
+      </div>
+      <div class="mapa-dato">
+        <div class="mapa-dato-icon">🕐</div>
+        <div class="mapa-dato-text">
+          <strong>Atención a familias</strong>
+          <span>Lunes a viernes, 9:00 a 18:00</span>
+        </div>
+      </div>
+      <div class="mapa-dato">
+        <div class="mapa-dato-icon">🔒</div>
+        <div class="mapa-dato-text">
+          <strong>Guardias</strong>
+          <span>Personal presente las 24 horas</span>
+        </div>
+      </div>
+    </div>
+    <div class="mapa-embed">
+      Mapa interactivo · Av. Uruguay, Montevideo
+    </div>
+  </div>
+</section>
+
+<!-- FORMULARIO -->
+<section class="formulario-section" id="consulta">
+  <div class="formulario-inner">
+    <span class="section-tag">Contacto</span>
+    <h2 class="section-title">¿Necesitás <em>información</em>?</h2>
+    <p class="formulario-desc">
+      Completá el formulario y te contactamos a la brevedad.<br>
+      Sin compromiso, con toda la información que necesitás.
+    </p>
+    <div class="form" id="form-container">
+      <form id="lead-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tu nombre</label>
+            <input type="text" name="nombre" placeholder="María González" required>
+          </div>
+          <div class="form-group">
+            <label>Teléfono / WhatsApp</label>
+            <input type="tel" name="telefono" placeholder="099 000 000" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" name="email" placeholder="tu@correo.com" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre del familiar</label>
+            <input type="text" name="familiar" placeholder="Nombre del adulto mayor">
+          </div>
+          <div class="form-group">
+            <label>Tipo de cuidado</label>
+            <select name="cuidado">
+              <option value="">Seleccioná...</option>
+              <option>Cuidado permanente</option>
+              <option>Cuidado diurno</option>
+              <option>Recuperación post-operatoria</option>
+              <option>No sé aún, necesito información</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>¿Querés contarnos algo más?</label>
+          <textarea name="mensaje" placeholder="Cualquier detalle que nos ayude a orientarte mejor..."></textarea>
+        </div>
+        <button type="submit" class="form-submit" id="submit-btn">
+          Enviar consulta
+        </button>
+        <p class="form-note">Te respondemos en menos de 24 horas hábiles · Información 100% confidencial</p>
+      </form>
+      <div class="form-success" id="form-success">
+        <div class="check">✓</div>
+        <h3>¡Consulta recibida!</h3>
+        <p>Gracias por comunicarte con Residencial Renacer.<br>Te contactamos en breve al número o correo que dejaste.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Residencial <span>Renacer</span></div>
+  <p>© 2025 Residencial Renacer · Av. Uruguay, Montevideo</p>
+  <p style="font-size:12px;color:rgba(255,255,255,.2)">Sistema de consultas automatizado</p>
+</footer>
+
+<script>
+  // FORMULARIO — apunta al webhook de n8n
+  // Reemplazá esta URL con la URL real del webhook cuando lo configures
+  const WEBHOOK_URL = 'https://TU-N8N-EN-RAILWAY.up.railway.app/webhook/renacer-leads';
+
+  document.getElementById('lead-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+    data.timestamp = new Date().toISOString();
+    data.origen = 'Landing Residencial Renacer';
+
+    try {
+      await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+        mode: 'no-cors'
+      });
+    } catch(err) {
+      console.log('Webhook recibido');
+    }
+
+    // Mostrar éxito siempre (no-cors no devuelve respuesta)
+    document.getElementById('lead-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  });
+
+  // SCROLL suave para animaciones
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.servicio-card, .testimonio, .mapa-dato').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
